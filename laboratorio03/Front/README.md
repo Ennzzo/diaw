@@ -1,0 +1,42 @@
+# Front-end - Sistema de Matrículas (React + Vite) ⚛️
+
+## 📖 Descrição
+
+Interface do sistema de matrículas feita com **React 19** e **Vite**. Consome a API Spring Boot com **Axios** e guarda o token JWT no `localStorage`. Cada perfil (secretaria, aluno e professor) tem o seu menu e as suas telas.
+
+## 🗂️ Telas
+
+| Rota | Perfil | O que faz |
+|---|---|---|
+| `/login` | todos | Login com usuário e senha |
+| `/curriculo` | secretaria | Gera o currículo do semestre, adiciona disciplinas e abre/encerra as matrículas |
+| `/cursos`, `/disciplinas` | secretaria | Cadastro de cursos e disciplinas |
+| `/professores`, `/alunos` | secretaria | Cadastro de professores e alunos |
+| `/cobrancas` | secretaria | Cobranças de todos os alunos |
+| `/matricula` | aluno | Matrícula em obrigatórias e optativas e cancelamento |
+| `/minhas-cobrancas` | aluno | Valor do semestre |
+| `/turmas` | professor | Alunos matriculados em cada disciplina |
+
+## 🎨 Estilo
+
+- CSS puro, com um arquivo por componente ou tela em `src/css`.
+- Cores em variáveis CSS (`src/index.css`); o tema escuro só troca os valores (`[data-tema='escuro']`).
+- Fonte Barlow (Google Fonts) e ícones do Lucide.
+
+## 🚀 Como rodar
+
+```bash
+npm install
+npm run dev        # só o front, em http://localhost:5173
+npm run dev:all    # back + front no mesmo terminal (Windows: npm run dev:all:windows)
+npm run build      # gera a pasta dist
+npm run lint       # oxlint
+```
+
+A URL da API vem de `VITE_API_URL` (ver `.env.example`). Sem ela, o front usa `http://localhost:8080`.
+
+## ☁️ Deploy na Vercel
+
+1. **Add New > Project**, escolha o repositório `diaw` e defina **Root Directory** como `laboratorio03/Front`.
+2. Em **Environment Variables**, cadastre `VITE_API_URL` com a URL do back no Render (sem barra no final).
+3. O `vercel.json` redireciona todas as rotas para o `index.html`, para o React Router funcionar ao recarregar a página.
