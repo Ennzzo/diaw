@@ -1,16 +1,13 @@
 package br.pucminas.matriculas.service;
 
+import br.pucminas.matriculas.dto.AlunoMatriculadoResponse;
 import br.pucminas.matriculas.dto.TurmaRequest;
 import br.pucminas.matriculas.dto.TurmaResponse;
 import br.pucminas.matriculas.exception.NaoEncontradoException;
 import br.pucminas.matriculas.exception.RegraNegocioException;
-import br.pucminas.matriculas.model.Curriculo;
-import br.pucminas.matriculas.model.Disciplina;
-import br.pucminas.matriculas.model.Professor;
-import br.pucminas.matriculas.model.Turma;
-import br.pucminas.matriculas.repository.DisciplinaRepository;
-import br.pucminas.matriculas.repository.ProfessorRepository;
-import br.pucminas.matriculas.repository.TurmaRepository;
+import br.pucminas.matriculas.model.*;
+import br.pucminas.matriculas.repository.*;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -25,11 +22,16 @@ public class TurmaService {
     private final TurmaRepository turmaRepository;
     private final DisciplinaRepository disciplinaRepository;
     private final ProfessorRepository professorRepository;
+    private final MatriculaRepository matriculaRepository;
+    private final AlunoRepository alunoRepository;
     private final CurriculoService curriculoService;
 
     public TurmaService(TurmaRepository turmaRepository, DisciplinaRepository disciplinaRepository,
-                        ProfessorRepository professorRepository, CurriculoService curriculoService) {
+                        ProfessorRepository professorRepository, MatriculaRepository matriculaRepository,
+                        AlunoRepository alunoRepository, CurriculoService curriculoService) {
         this.turmaRepository = turmaRepository;
+        this.matriculaRepository = matriculaRepository;
+        this.alunoRepository = alunoRepository;
         this.disciplinaRepository = disciplinaRepository;
         this.professorRepository = professorRepository;
         this.curriculoService = curriculoService;
@@ -41,6 +43,30 @@ public class TurmaService {
 
     public List<TurmaResponse> listarPorCurriculo(String curriculoId) {
         return montarResposta(turmaRepository.findByCurriculoId(curriculoId));
+    }
+
+    public List<TurmaResponse> listarDoProfessor(String login) {
+        Professor professor = professorRepository.findByLogin(login)
+                .orElseThrow(() -> new NaoEncontradoException("Professor nao encontrado"));
+        return montarResposta(turmaRepository.findByProfessorId(professor.getId()));
+    }
+
+    // o professor so ve as proprias turmas, a secretaria ve todas
+    public List<AlunoMatriculadoResponse> listarAlunos(String turmaId, Usuario usuario) {
+        Turma turma = buscar(turmaId);
+        if (usuario.getPerfil() == Perfil.PROFESSOR && !turma.getProfessorId().equals(usuario.getId())) {
+            throw new AccessDeniedException("Turma de outro professor");
+        }
+
+        List<Matricula> matriculas = matriculaRepository.findByTurmaIdAndStatus(turmaId, StatusMatricula.ATIVA);
+        Map<String, Aluno> alunos = alunoRepository
+                .findAllById(matriculas.stream().map(Matricula::getAlunoId).toList()).stream()
+                .collect(Collectors.toMap(Aluno::getId, Function.identity()));
+
+        return matriculas.stream()
+                .map(m -> AlunoMatriculadoResponse.from(alunos.get(m.getAlunoId()), m))
+                .sorted(Comparator.comparing(AlunoMatriculadoResponse::nome))
+                .toList();
     }
 
     public TurmaResponse adicionar(String curriculoId, TurmaRequest dados) {
