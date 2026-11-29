@@ -1,0 +1,47 @@
+.barra-vagas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+
+.barra-vagas-numero {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 48px;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.barra-vagas .barra-vagas-numero small {
+  display: inline;
+  font-size: inherit;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.barra-vagas-trilho {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+}
+
+.barra-vagas-preenchido {
+  height: 100%;
+  background: var(--primaria);
+}
+
+.barra-vagas-preenchido.abaixo-minimo {
+  background: var(--acento);
+}
+
+/* marca o minimo de 3 alunos para a disciplina acontecer */
+.barra-vagas-minimo {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--texto-suave);
+}
