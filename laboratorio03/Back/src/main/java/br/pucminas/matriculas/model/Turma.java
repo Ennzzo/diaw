@@ -51,7 +51,8 @@ public class Turma {
         }
     }
 
+    // no fim do periodo a turma so acontece se tiver o minimo de alunos
     public void fecharPeriodo() {
-        throw new UnsupportedOperationException("Nao implementado");
+        status = totalInscritos >= MINIMO_ALUNOS ? StatusTurma.ATIVA : StatusTurma.CANCELADA;
     }
 }

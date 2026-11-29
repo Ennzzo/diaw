@@ -48,6 +48,12 @@ public class CurriculoController {
         return curriculoService.abrirMatriculas(id);
     }
 
+    @PatchMapping("/{id}/encerrar")
+    @PreAuthorize("hasRole('SECRETARIA')")
+    public Curriculo encerrar(@PathVariable String id) {
+        return curriculoService.encerrarMatriculas(id);
+    }
+
     @GetMapping("/{id}/turmas")
     public List<TurmaResponse> turmas(@PathVariable String id) {
         return turmaService.listarPorCurriculo(id);
