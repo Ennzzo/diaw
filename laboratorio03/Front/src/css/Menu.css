@@ -76,7 +76,8 @@
   padding: 12px;
   border-top: 1px solid var(--borda);
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .menu-rodape button {
@@ -115,8 +116,11 @@
   }
 
   .menu-rodape {
+    grid-row: 1;
+    grid-column: 2;
     border-top: none;
     padding: 8px 12px;
+    flex-direction: row;
   }
 
   .menu-rodape button span {

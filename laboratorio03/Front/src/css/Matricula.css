@@ -96,4 +96,8 @@
   .botoes-matricula {
     flex-direction: column;
   }
+
+  .ja-matriculado {
+    white-space: normal;
+  }
 }

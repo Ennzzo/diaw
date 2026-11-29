@@ -1,13 +1,14 @@
 .layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 232px 1fr;
+  grid-template-columns: 232px minmax(0, 1fr);
 }
 
 .conteudo {
   padding: 32px 40px 56px;
   max-width: 1160px;
   width: 100%;
+  min-width: 0;
 }
 
 .pagina-topo {
@@ -32,7 +33,8 @@
 
 @media (max-width: 860px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .conteudo {

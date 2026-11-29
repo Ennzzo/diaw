@@ -88,6 +88,17 @@
   margin-bottom: 16px;
 }
 
+@media (max-width: 600px) {
+  .tabela th,
+  .tabela td {
+    padding: 10px;
+  }
+
+  .tabela .esconde-celular {
+    display: none;
+  }
+}
+
 .filtros input {
   flex: 1;
   min-width: 200px;

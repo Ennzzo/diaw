@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { GraduationCap, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import menuPorPerfil from './menuPorPerfil'
+import BotaoTema from './BotaoTema'
 import '../css/Menu.css'
 
 const nomesPerfil = {
@@ -44,6 +45,7 @@ function Menu() {
       </nav>
 
       <div className="menu-rodape">
+        <BotaoTema />
         <button onClick={sair}>
           <LogOut size={18} strokeWidth={1.8} />
           <span>Sair</span>

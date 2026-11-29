@@ -123,8 +123,8 @@ function Matricula() {
                   <th>Código</th>
                   <th>Disciplina</th>
                   <th className="numero">Vagas</th>
-                  <th>Situação</th>
-                  <th className="acoes">Matricular como</th>
+                  <th className="esconde-celular">Situação</th>
+                  <th className="acoes">Matricular</th>
                 </tr>
               </thead>
               <tbody>
@@ -140,7 +140,7 @@ function Matricula() {
                         </small>
                       </td>
                       <td className="numero">{t.vagas}</td>
-                      <td>
+                      <td className="esconde-celular">
                         <StatusBadge status={t.status} />
                       </td>
                       <td className="acoes">

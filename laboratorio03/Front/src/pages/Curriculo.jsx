@@ -216,7 +216,7 @@ function Curriculo() {
                 <tr>
                   <th>Código</th>
                   <th>Disciplina</th>
-                  <th>Professor</th>
+                  <th className="esconde-celular">Professor</th>
                   <th>Inscritos</th>
                   <th>Situação</th>
                   <th></th>
@@ -232,7 +232,7 @@ function Curriculo() {
                         {nomeCurso(t.cursoId)} · {t.creditos} créditos
                       </small>
                     </td>
-                    <td>{t.professor}</td>
+                    <td className="esconde-celular">{t.professor}</td>
                     <td>
                       <BarraVagas inscritos={t.totalInscritos} />
                     </td>

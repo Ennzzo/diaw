@@ -56,7 +56,9 @@ function MinhasTurmas() {
                   >
                     <span className="turma-codigo">{t.codigo}</span>
                     <span className="turma-nome">{t.disciplina}</span>
-                    <span className="turma-inscritos">{t.totalInscritos} alunos</span>
+                    <span className="turma-inscritos">
+                      {t.totalInscritos} {t.totalInscritos === 1 ? 'aluno' : 'alunos'}
+                    </span>
                   </button>
                 ))}
               </div>
