@@ -33,7 +33,7 @@ public class ProfessorService {
 
     public Professor buscar(String id) {
         return professorRepository.findById(id)
-                .orElseThrow(() -> new NaoEncontradoException("Professor nao encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Professor não encontrado"));
     }
 
     public Professor criar(ProfessorRequest dados) {
@@ -50,7 +50,7 @@ public class ProfessorService {
     public void excluir(String id) {
         Professor professor = buscar(id);
         if (turmaRepository.existsByProfessorId(id)) {
-            throw new RegraNegocioException("O professor tem turmas em algum curriculo e nao pode ser excluido");
+            throw new RegraNegocioException("O professor tem turmas em algum currículo e não pode ser excluído");
         }
         professorRepository.delete(professor);
     }

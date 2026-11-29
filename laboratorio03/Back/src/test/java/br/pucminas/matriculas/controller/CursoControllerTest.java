@@ -74,11 +74,11 @@ class CursoControllerTest {
     @Test
     @DisplayName("DELETE de curso com disciplinas devolve 400")
     void excluirEmUso() throws Exception {
-        doThrow(new RegraNegocioException("O curso tem disciplinas ou alunos e nao pode ser excluido"))
+        doThrow(new RegraNegocioException("O curso tem disciplinas ou alunos e não pode ser excluído"))
                 .when(cursoService).excluir("1");
 
         mockMvc.perform(delete("/api/cursos/1"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.mensagem").value("O curso tem disciplinas ou alunos e nao pode ser excluido"));
+                .andExpect(jsonPath("$.mensagem").value("O curso tem disciplinas ou alunos e não pode ser excluído"));
     }
 }

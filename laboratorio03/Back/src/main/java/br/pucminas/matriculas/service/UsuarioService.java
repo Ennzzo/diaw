@@ -38,7 +38,7 @@ public class UsuarioService {
     public void validarLoginLivre(String login) {
         if (secretariaRepository.existsByLogin(login) || professorRepository.existsByLogin(login)
                 || alunoRepository.existsByLogin(login)) {
-            throw new RegraNegocioException("Ja existe um usuario com o login " + login);
+            throw new RegraNegocioException("Já existe um usuário com o login " + login);
         }
     }
 }

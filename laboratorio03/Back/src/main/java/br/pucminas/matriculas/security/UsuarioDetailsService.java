@@ -23,7 +23,7 @@ public class UsuarioDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
         Usuario usuario = usuarioService.buscarPorLogin(login)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuario nao encontrado"));
+                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
 
         return new User(usuario.getLogin(), usuario.getSenha(),
                 List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getPerfil())));

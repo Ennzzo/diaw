@@ -29,14 +29,14 @@ public class Curriculo {
 
     public void abrirMatriculas() {
         if (status != StatusCurriculo.EM_PREPARACAO) {
-            throw new RegraNegocioException("As matriculas deste curriculo ja foram abertas");
+            throw new RegraNegocioException("As matrículas deste currículo já foram abertas");
         }
         status = StatusCurriculo.MATRICULAS_ABERTAS;
     }
 
     public void encerrarMatriculas() {
         if (status != StatusCurriculo.MATRICULAS_ABERTAS) {
-            throw new RegraNegocioException("O periodo de matriculas deste curriculo nao esta aberto");
+            throw new RegraNegocioException("O período de matrículas deste currículo não está aberto");
         }
         status = StatusCurriculo.MATRICULAS_ENCERRADAS;
     }

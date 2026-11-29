@@ -26,13 +26,13 @@ public class AuthService {
     public LoginResponse login(LoginRequest dados) {
         Usuario usuario = usuarioService.buscarPorLogin(dados.login())
                 .filter(u -> passwordEncoder.matches(dados.senha(), u.getSenha()))
-                .orElseThrow(() -> new BadCredentialsException("Usuario ou senha invalidos"));
+                .orElseThrow(() -> new BadCredentialsException("Usuário ou senha inválidos"));
 
         return new LoginResponse(jwtService.gerarToken(usuario.getLogin()), UsuarioResponse.from(usuario));
     }
 
     public Usuario usuarioLogado(String login) {
         return usuarioService.buscarPorLogin(login)
-                .orElseThrow(() -> new NaoEncontradoException("Usuario nao encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Usuário não encontrado"));
     }
 }

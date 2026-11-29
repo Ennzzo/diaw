@@ -38,7 +38,7 @@ public class TurmaService {
     }
 
     public Turma buscar(String id) {
-        return turmaRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Turma nao encontrada"));
+        return turmaRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Turma não encontrada"));
     }
 
     public List<TurmaResponse> listarPorCurriculo(String curriculoId) {
@@ -47,7 +47,7 @@ public class TurmaService {
 
     public List<TurmaResponse> listarDoProfessor(String login) {
         Professor professor = professorRepository.findByLogin(login)
-                .orElseThrow(() -> new NaoEncontradoException("Professor nao encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Professor não encontrado"));
         return montarResposta(turmaRepository.findByProfessorId(professor.getId()));
     }
 
@@ -72,14 +72,14 @@ public class TurmaService {
     public TurmaResponse adicionar(String curriculoId, TurmaRequest dados) {
         Curriculo curriculo = curriculoService.buscar(curriculoId);
         if (!curriculo.podeEditar()) {
-            throw new RegraNegocioException("O curriculo so pode ser alterado antes de abrir as matriculas");
+            throw new RegraNegocioException("O currículo só pode ser alterado antes de abrir as matrículas");
         }
         Disciplina disciplina = disciplinaRepository.findById(dados.disciplinaId())
-                .orElseThrow(() -> new NaoEncontradoException("Disciplina nao encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Disciplina não encontrada"));
         Professor professor = professorRepository.findById(dados.professorId())
-                .orElseThrow(() -> new NaoEncontradoException("Professor nao encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Professor não encontrado"));
         if (turmaRepository.existsByCurriculoIdAndDisciplinaId(curriculoId, disciplina.getId())) {
-            throw new RegraNegocioException("A disciplina " + disciplina.getCodigo() + " ja esta neste curriculo");
+            throw new RegraNegocioException("A disciplina " + disciplina.getCodigo() + " já está neste currículo");
         }
 
         Turma turma = new Turma();
@@ -92,7 +92,7 @@ public class TurmaService {
     public void remover(String id) {
         Turma turma = buscar(id);
         if (!curriculoService.buscar(turma.getCurriculoId()).podeEditar()) {
-            throw new RegraNegocioException("O curriculo so pode ser alterado antes de abrir as matriculas");
+            throw new RegraNegocioException("O currículo só pode ser alterado antes de abrir as matrículas");
         }
         turmaRepository.delete(turma);
     }

@@ -110,7 +110,7 @@ class MatriculaServiceTest {
         var erro = assertThrows(RegraNegocioException.class,
                 () -> matriculaService.matricular("aluno1", new MatriculaRequest("t1", TipoMatricula.OBRIGATORIA)));
 
-        assertTrue(erro.getMessage().contains("4 disciplinas obrigatorias"));
+        assertTrue(erro.getMessage().contains("4 disciplinas obrigatórias"));
         verify(matriculaRepository, never()).save(any());
     }
 

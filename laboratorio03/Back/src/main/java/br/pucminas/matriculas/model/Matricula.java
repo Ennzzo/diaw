@@ -36,7 +36,7 @@ public class Matricula {
 
     public void cancelar() {
         if (!ativa()) {
-            throw new RegraNegocioException("Esta matricula ja foi cancelada");
+            throw new RegraNegocioException("Esta matrícula já foi cancelada");
         }
         status = StatusMatricula.CANCELADA;
     }

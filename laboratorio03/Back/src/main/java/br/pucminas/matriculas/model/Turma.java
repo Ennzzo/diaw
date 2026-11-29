@@ -36,7 +36,7 @@ public class Turma {
 
     public void adicionarInscrito() {
         if (!temVaga()) {
-            throw new RegraNegocioException("As matriculas desta disciplina estao encerradas");
+            throw new RegraNegocioException("As matrículas desta disciplina estão encerradas");
         }
         totalInscritos++;
         if (totalInscritos == MAXIMO_ALUNOS) {

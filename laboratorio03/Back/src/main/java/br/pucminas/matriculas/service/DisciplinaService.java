@@ -33,13 +33,13 @@ public class DisciplinaService {
 
     public Disciplina buscar(String id) {
         return disciplinaRepository.findById(id)
-                .orElseThrow(() -> new NaoEncontradoException("Disciplina nao encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Disciplina não encontrada"));
     }
 
     public Disciplina criar(DisciplinaRequest dados) {
         String codigo = dados.codigo().trim().toUpperCase();
         if (disciplinaRepository.existsByCodigo(codigo)) {
-            throw new RegraNegocioException("Ja existe uma disciplina com o codigo " + codigo);
+            throw new RegraNegocioException("Já existe uma disciplina com o código " + codigo);
         }
         Disciplina disciplina = new Disciplina();
         disciplina.setCodigo(codigo);
@@ -51,7 +51,7 @@ public class DisciplinaService {
         Disciplina disciplina = buscar(id);
         String codigo = dados.codigo().trim().toUpperCase();
         if (!codigo.equals(disciplina.getCodigo()) && disciplinaRepository.existsByCodigo(codigo)) {
-            throw new RegraNegocioException("Ja existe uma disciplina com o codigo " + codigo);
+            throw new RegraNegocioException("Já existe uma disciplina com o código " + codigo);
         }
         disciplina.setCodigo(codigo);
         preencher(disciplina, dados);
@@ -61,7 +61,7 @@ public class DisciplinaService {
     public void excluir(String id) {
         Disciplina disciplina = buscar(id);
         if (turmaRepository.existsByDisciplinaId(id)) {
-            throw new RegraNegocioException("A disciplina ja foi oferecida em um curriculo e nao pode ser excluida");
+            throw new RegraNegocioException("A disciplina já foi oferecida em um currículo e não pode ser excluída");
         }
         disciplinaRepository.delete(disciplina);
     }

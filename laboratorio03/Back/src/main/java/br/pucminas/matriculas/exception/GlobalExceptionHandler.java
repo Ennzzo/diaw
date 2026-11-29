@@ -35,12 +35,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErroResposta> jsonInvalido(HttpMessageNotReadableException ex, HttpServletRequest request) {
-        return montar(HttpStatus.BAD_REQUEST, "O corpo da requisicao nao e um JSON valido", request);
+        return montar(HttpStatus.BAD_REQUEST, "O corpo da requisição não é um JSON válido", request);
     }
 
     @ExceptionHandler(DuplicateKeyException.class)
     public ResponseEntity<ErroResposta> duplicado(DuplicateKeyException ex, HttpServletRequest request) {
-        return montar(HttpStatus.BAD_REQUEST, "Ja existe um registro com esse valor", request);
+        return montar(HttpStatus.BAD_REQUEST, "Já existe um registro com esse valor", request);
     }
 
     @ExceptionHandler(BadCredentialsException.class)
@@ -50,23 +50,23 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErroResposta> acessoNegado(AccessDeniedException ex, HttpServletRequest request) {
-        return montar(HttpStatus.FORBIDDEN, "Seu perfil nao tem acesso a essa funcao", request);
+        return montar(HttpStatus.FORBIDDEN, "Seu perfil não tem acesso a essa função", request);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErroResposta> rotaInexistente(NoResourceFoundException ex, HttpServletRequest request) {
-        return montar(HttpStatus.NOT_FOUND, "Endpoint nao encontrado", request);
+        return montar(HttpStatus.NOT_FOUND, "Endpoint não encontrado", request);
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ErroResposta> metodo(HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
-        return montar(HttpStatus.METHOD_NOT_ALLOWED, "Metodo " + ex.getMethod() + " nao e permitido aqui", request);
+        return montar(HttpStatus.METHOD_NOT_ALLOWED, "Método " + ex.getMethod() + " não é permitido aqui", request);
     }
 
     @ExceptionHandler(DataAccessResourceFailureException.class)
     public ResponseEntity<ErroResposta> bancoFora(Exception ex, HttpServletRequest request) {
         return montar(HttpStatus.SERVICE_UNAVAILABLE,
-                "Nao foi possivel conectar ao MongoDB. Confira a variavel MONGODB_URI", request);
+                "Não foi possível conectar ao MongoDB. Confira a variável MONGODB_URI", request);
     }
 
     @ExceptionHandler(Exception.class)

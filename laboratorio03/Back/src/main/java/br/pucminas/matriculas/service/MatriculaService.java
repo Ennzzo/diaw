@@ -58,23 +58,23 @@ public class MatriculaService {
         Turma turma = turmaService.buscar(dados.turmaId());
         Curriculo curriculo = curriculoService.buscar(turma.getCurriculoId());
         if (!curriculo.matriculasAbertas()) {
-            throw new RegraNegocioException("O periodo de matriculas do semestre " + curriculo.getSemestre() + " nao esta aberto");
+            throw new RegraNegocioException("O período de matrículas do semestre " + curriculo.getSemestre() + " não está aberto");
         }
 
         Disciplina disciplina = disciplinaRepository.findById(turma.getDisciplinaId())
-                .orElseThrow(() -> new NaoEncontradoException("Disciplina nao encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Disciplina não encontrada"));
         if (!disciplina.getCursoId().equals(aluno.getCursoId())) {
-            throw new RegraNegocioException("A disciplina " + disciplina.getCodigo() + " nao faz parte do seu curso");
+            throw new RegraNegocioException("A disciplina " + disciplina.getCodigo() + " não faz parte do seu curso");
         }
         if (matriculaRepository.existsByAlunoIdAndTurmaIdAndStatus(aluno.getId(), turma.getId(), StatusMatricula.ATIVA)) {
-            throw new RegraNegocioException("Voce ja esta matriculado em " + disciplina.getNome());
+            throw new RegraNegocioException("Você já está matriculado em " + disciplina.getNome());
         }
 
         long jaFeitas = matriculaRepository.countByAlunoIdAndCurriculoIdAndTipoAndStatus(aluno.getId(),
                 curriculo.getId(), dados.tipo(), StatusMatricula.ATIVA);
         if (jaFeitas >= dados.tipo().getLimite()) {
-            throw new RegraNegocioException("Voce ja tem " + dados.tipo().getLimite() + " disciplinas "
-                    + (dados.tipo() == TipoMatricula.OBRIGATORIA ? "obrigatorias" : "optativas") + " neste semestre");
+            throw new RegraNegocioException("Você já tem " + dados.tipo().getLimite() + " disciplinas "
+                    + (dados.tipo() == TipoMatricula.OBRIGATORIA ? "obrigatórias" : "optativas") + " neste semestre");
         }
 
         turma.adicionarInscrito();
@@ -96,10 +96,10 @@ public class MatriculaService {
         Aluno aluno = buscarAluno(login);
         Matricula matricula = matriculaRepository.findById(matriculaId)
                 .filter(m -> m.getAlunoId().equals(aluno.getId()))
-                .orElseThrow(() -> new NaoEncontradoException("Matricula nao encontrada"));
+                .orElseThrow(() -> new NaoEncontradoException("Matrícula não encontrada"));
         Curriculo curriculo = curriculoService.buscar(matricula.getCurriculoId());
         if (!curriculo.matriculasAbertas()) {
-            throw new RegraNegocioException("So e possivel cancelar durante o periodo de matriculas");
+            throw new RegraNegocioException("Só é possível cancelar durante o período de matrículas");
         }
 
         matricula.cancelar();
@@ -113,6 +113,6 @@ public class MatriculaService {
     }
 
     private Aluno buscarAluno(String login) {
-        return alunoRepository.findByLogin(login).orElseThrow(() -> new NaoEncontradoException("Aluno nao encontrado"));
+        return alunoRepository.findByLogin(login).orElseThrow(() -> new NaoEncontradoException("Aluno não encontrado"));
     }
 }

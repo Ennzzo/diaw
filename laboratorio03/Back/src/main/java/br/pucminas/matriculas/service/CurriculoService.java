@@ -36,17 +36,17 @@ public class CurriculoService {
 
     public Curriculo buscar(String id) {
         return curriculoRepository.findById(id)
-                .orElseThrow(() -> new NaoEncontradoException("Curriculo nao encontrado"));
+                .orElseThrow(() -> new NaoEncontradoException("Currículo não encontrado"));
     }
 
     public Curriculo buscarAberto() {
         return curriculoRepository.findFirstByStatus(StatusCurriculo.MATRICULAS_ABERTAS)
-                .orElseThrow(() -> new NaoEncontradoException("Nenhum periodo de matriculas aberto"));
+                .orElseThrow(() -> new NaoEncontradoException("Nenhum período de matrículas aberto"));
     }
 
     public Curriculo gerar(CurriculoRequest dados) {
         if (curriculoRepository.existsBySemestre(dados.semestre())) {
-            throw new RegraNegocioException("Ja existe um curriculo para o semestre " + dados.semestre());
+            throw new RegraNegocioException("Já existe um currículo para o semestre " + dados.semestre());
         }
         Curriculo curriculo = new Curriculo();
         curriculo.setSemestre(dados.semestre());
@@ -57,7 +57,7 @@ public class CurriculoService {
     public Curriculo abrirMatriculas(String id) {
         Curriculo curriculo = buscar(id);
         if (curriculoRepository.findFirstByStatus(StatusCurriculo.MATRICULAS_ABERTAS).isPresent()) {
-            throw new RegraNegocioException("Ja existe um periodo de matriculas aberto. Encerre-o antes de abrir outro");
+            throw new RegraNegocioException("Já existe um período de matrículas aberto. Encerre-o antes de abrir outro");
         }
         curriculo.abrirMatriculas();
         return curriculoRepository.save(curriculo);

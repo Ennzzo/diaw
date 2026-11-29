@@ -31,7 +31,7 @@ public class CursoService {
     }
 
     public Curso buscar(String id) {
-        return cursoRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Curso nao encontrado"));
+        return cursoRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Curso não encontrado"));
     }
 
     public Curso criar(CursoRequest dados) {
@@ -49,7 +49,7 @@ public class CursoService {
     public void excluir(String id) {
         Curso curso = buscar(id);
         if (disciplinaRepository.existsByCursoId(id) || alunoRepository.existsByCursoId(id)) {
-            throw new RegraNegocioException("O curso tem disciplinas ou alunos e nao pode ser excluido");
+            throw new RegraNegocioException("O curso tem disciplinas ou alunos e não pode ser excluído");
         }
         cursoRepository.delete(curso);
     }

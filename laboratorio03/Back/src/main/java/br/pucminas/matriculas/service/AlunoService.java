@@ -34,14 +34,14 @@ public class AlunoService {
     }
 
     public Aluno buscar(String id) {
-        return alunoRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Aluno nao encontrado"));
+        return alunoRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Aluno não encontrado"));
     }
 
     public Aluno criar(AlunoRequest dados) {
         String login = dados.login().trim().toLowerCase();
         usuarioService.validarLoginLivre(login);
         if (alunoRepository.existsByMatricula(dados.matricula().trim())) {
-            throw new RegraNegocioException("Ja existe um aluno com a matricula " + dados.matricula());
+            throw new RegraNegocioException("Já existe um aluno com a matrícula " + dados.matricula());
         }
         cursoService.buscar(dados.cursoId());
 
@@ -57,7 +57,7 @@ public class AlunoService {
     public void excluir(String id) {
         Aluno aluno = buscar(id);
         if (matriculaRepository.existsByAlunoId(id)) {
-            throw new RegraNegocioException("O aluno ja tem matriculas e nao pode ser excluido");
+            throw new RegraNegocioException("O aluno já tem matrículas e não pode ser excluído");
         }
         alunoRepository.delete(aluno);
     }
