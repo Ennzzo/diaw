@@ -5,6 +5,7 @@ import br.pucminas.matriculas.exception.NaoEncontradoException;
 import br.pucminas.matriculas.exception.RegraNegocioException;
 import br.pucminas.matriculas.model.Disciplina;
 import br.pucminas.matriculas.repository.DisciplinaRepository;
+import br.pucminas.matriculas.repository.TurmaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,10 +14,13 @@ import java.util.List;
 public class DisciplinaService {
 
     private final DisciplinaRepository disciplinaRepository;
+    private final TurmaRepository turmaRepository;
     private final CursoService cursoService;
 
-    public DisciplinaService(DisciplinaRepository disciplinaRepository, CursoService cursoService) {
+    public DisciplinaService(DisciplinaRepository disciplinaRepository, TurmaRepository turmaRepository,
+                             CursoService cursoService) {
         this.disciplinaRepository = disciplinaRepository;
+        this.turmaRepository = turmaRepository;
         this.cursoService = cursoService;
     }
 
@@ -55,7 +59,11 @@ public class DisciplinaService {
     }
 
     public void excluir(String id) {
-        disciplinaRepository.delete(buscar(id));
+        Disciplina disciplina = buscar(id);
+        if (turmaRepository.existsByDisciplinaId(id)) {
+            throw new RegraNegocioException("A disciplina ja foi oferecida em um curriculo e nao pode ser excluida");
+        }
+        disciplinaRepository.delete(disciplina);
     }
 
     private void preencher(Disciplina disciplina, DisciplinaRequest dados) {

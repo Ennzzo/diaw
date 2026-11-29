@@ -1,5 +1,6 @@
 package br.pucminas.matriculas.model;
 
+import br.pucminas.matriculas.exception.RegraNegocioException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -27,18 +28,24 @@ public class Curriculo {
     private LocalDateTime criadoEm;
 
     public void abrirMatriculas() {
-        throw new UnsupportedOperationException("Nao implementado");
+        if (status != StatusCurriculo.EM_PREPARACAO) {
+            throw new RegraNegocioException("As matriculas deste curriculo ja foram abertas");
+        }
+        status = StatusCurriculo.MATRICULAS_ABERTAS;
     }
 
     public void encerrarMatriculas() {
-        throw new UnsupportedOperationException("Nao implementado");
+        if (status != StatusCurriculo.MATRICULAS_ABERTAS) {
+            throw new RegraNegocioException("O periodo de matriculas deste curriculo nao esta aberto");
+        }
+        status = StatusCurriculo.MATRICULAS_ENCERRADAS;
     }
 
     public boolean matriculasAbertas() {
-        throw new UnsupportedOperationException("Nao implementado");
+        return status == StatusCurriculo.MATRICULAS_ABERTAS;
     }
 
     public boolean podeEditar() {
-        throw new UnsupportedOperationException("Nao implementado");
+        return status == StatusCurriculo.EM_PREPARACAO;
     }
 }
