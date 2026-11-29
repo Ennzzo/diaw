@@ -6,6 +6,8 @@ import Login from './pages/Login'
 import Inicio from './pages/Inicio'
 import Cursos from './pages/Cursos'
 import Disciplinas from './pages/Disciplinas'
+import Professores from './pages/Professores'
+import Alunos from './pages/Alunos'
 
 function App() {
   return (
@@ -35,6 +37,22 @@ function App() {
               element={
                 <RotaPrivada perfil="SECRETARIA">
                   <Disciplinas />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/professores"
+              element={
+                <RotaPrivada perfil="SECRETARIA">
+                  <Professores />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/alunos"
+              element={
+                <RotaPrivada perfil="SECRETARIA">
+                  <Alunos />
                 </RotaPrivada>
               }
             />
