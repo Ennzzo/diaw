@@ -1,0 +1,131 @@
+:root {
+  --fundo: #f4f2ed;
+  --superficie: #ffffff;
+  --superficie-2: #f9f8f5;
+  --texto: #1d2321;
+  --texto-suave: #5f6763;
+  --borda: #dcd8cf;
+  --borda-forte: #bdb7ab;
+  --primaria: #1f5c4a;
+  --primaria-hover: #174a3b;
+  --primaria-suave: #e2ede8;
+  --sobre-primaria: #ffffff;
+  --acento: #a8741c;
+  --perigo: #ad3434;
+  --perigo-suave: #f6e3e1;
+  --sucesso: #2b704a;
+  --sucesso-suave: #e1efe5;
+  --aviso: #8a5f0f;
+  --aviso-suave: #f5ebd5;
+  --raio: 4px;
+
+  --fonte: 'Barlow', system-ui, sans-serif;
+  --fonte-titulo: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: var(--fundo);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--fundo);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  padding: 9px 11px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--primaria);
+  outline-offset: 1px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  border: 1px solid var(--primaria);
+  border-radius: var(--raio);
+  padding: 9px 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.botao:hover {
+  background: var(--primaria-hover);
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.botao-contorno {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda-forte);
+}
+
+.botao-contorno:hover {
+  background: var(--superficie-2);
+}
+
+.botao-perigo {
+  background: transparent;
+  color: var(--perigo);
+  border-color: var(--perigo);
+}
+
+.botao-perigo:hover {
+  background: var(--perigo-suave);
+}
+
+.erro {
+  background: var(--perigo-suave);
+  color: var(--perigo);
+  border-left: 3px solid var(--perigo);
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+
+.aviso {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+  border-left: 3px solid var(--aviso);
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
