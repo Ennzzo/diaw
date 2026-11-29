@@ -1,5 +1,6 @@
 package br.pucminas.matriculas.model;
 
+import br.pucminas.matriculas.exception.RegraNegocioException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,10 +31,13 @@ public class Matricula {
     private LocalDateTime data;
 
     public boolean ativa() {
-        throw new UnsupportedOperationException("Nao implementado");
+        return status == StatusMatricula.ATIVA;
     }
 
     public void cancelar() {
-        throw new UnsupportedOperationException("Nao implementado");
+        if (!ativa()) {
+            throw new RegraNegocioException("Esta matricula ja foi cancelada");
+        }
+        status = StatusMatricula.CANCELADA;
     }
 }

@@ -5,6 +5,7 @@ import br.pucminas.matriculas.exception.NaoEncontradoException;
 import br.pucminas.matriculas.exception.RegraNegocioException;
 import br.pucminas.matriculas.model.Aluno;
 import br.pucminas.matriculas.repository.AlunoRepository;
+import br.pucminas.matriculas.repository.MatriculaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -14,13 +15,15 @@ import java.util.List;
 public class AlunoService {
 
     private final AlunoRepository alunoRepository;
+    private final MatriculaRepository matriculaRepository;
     private final UsuarioService usuarioService;
     private final CursoService cursoService;
     private final PasswordEncoder passwordEncoder;
 
-    public AlunoService(AlunoRepository alunoRepository, UsuarioService usuarioService, CursoService cursoService,
-                        PasswordEncoder passwordEncoder) {
+    public AlunoService(AlunoRepository alunoRepository, MatriculaRepository matriculaRepository,
+                        UsuarioService usuarioService, CursoService cursoService, PasswordEncoder passwordEncoder) {
         this.alunoRepository = alunoRepository;
+        this.matriculaRepository = matriculaRepository;
         this.usuarioService = usuarioService;
         this.cursoService = cursoService;
         this.passwordEncoder = passwordEncoder;
@@ -52,6 +55,10 @@ public class AlunoService {
     }
 
     public void excluir(String id) {
-        alunoRepository.delete(buscar(id));
+        Aluno aluno = buscar(id);
+        if (matriculaRepository.existsByAlunoId(id)) {
+            throw new RegraNegocioException("O aluno ja tem matriculas e nao pode ser excluido");
+        }
+        alunoRepository.delete(aluno);
     }
 }

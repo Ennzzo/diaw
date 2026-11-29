@@ -1,5 +1,6 @@
 package br.pucminas.matriculas.model;
 
+import br.pucminas.matriculas.exception.RegraNegocioException;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,15 +31,24 @@ public class Turma {
     private StatusTurma status = StatusTurma.ABERTA;
 
     public boolean temVaga() {
-        throw new UnsupportedOperationException("Nao implementado");
+        return status == StatusTurma.ABERTA && totalInscritos < MAXIMO_ALUNOS;
     }
 
     public void adicionarInscrito() {
-        throw new UnsupportedOperationException("Nao implementado");
+        if (!temVaga()) {
+            throw new RegraNegocioException("As matriculas desta disciplina estao encerradas");
+        }
+        totalInscritos++;
+        if (totalInscritos == MAXIMO_ALUNOS) {
+            status = StatusTurma.LOTADA;
+        }
     }
 
     public void removerInscrito() {
-        throw new UnsupportedOperationException("Nao implementado");
+        totalInscritos--;
+        if (status == StatusTurma.LOTADA) {
+            status = StatusTurma.ABERTA;
+        }
     }
 
     public void fecharPeriodo() {
