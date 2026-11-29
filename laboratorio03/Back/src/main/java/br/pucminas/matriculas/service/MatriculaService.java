@@ -27,16 +27,19 @@ public class MatriculaService {
     private final DisciplinaRepository disciplinaRepository;
     private final TurmaService turmaService;
     private final CurriculoService curriculoService;
+    private final CobrancaService cobrancaService;
 
     public MatriculaService(MatriculaRepository matriculaRepository, AlunoRepository alunoRepository,
                             TurmaRepository turmaRepository, DisciplinaRepository disciplinaRepository,
-                            TurmaService turmaService, CurriculoService curriculoService) {
+                            TurmaService turmaService, CurriculoService curriculoService,
+                            CobrancaService cobrancaService) {
         this.matriculaRepository = matriculaRepository;
         this.alunoRepository = alunoRepository;
         this.turmaRepository = turmaRepository;
         this.disciplinaRepository = disciplinaRepository;
         this.turmaService = turmaService;
         this.curriculoService = curriculoService;
+        this.cobrancaService = cobrancaService;
     }
 
     public List<MatriculaResponse> listarDoAluno(String login) {
@@ -83,7 +86,10 @@ public class MatriculaService {
         matricula.setCurriculoId(curriculo.getId());
         matricula.setTipo(dados.tipo());
         matricula.setData(LocalDateTime.now());
-        return matriculaRepository.save(matricula);
+        matriculaRepository.save(matricula);
+
+        cobrancaService.notificar(aluno.getId(), curriculo);
+        return matricula;
     }
 
     public Matricula cancelar(String login, String matriculaId) {
@@ -100,7 +106,10 @@ public class MatriculaService {
         Turma turma = turmaService.buscar(matricula.getTurmaId());
         turma.removerInscrito();
         turmaRepository.save(turma);
-        return matriculaRepository.save(matricula);
+        matriculaRepository.save(matricula);
+
+        cobrancaService.notificar(aluno.getId(), curriculo);
+        return matricula;
     }
 
     private Aluno buscarAluno(String login) {

@@ -33,6 +33,6 @@ public class Cobranca {
     private LocalDateTime atualizadoEm;
 
     public void calcularTotal() {
-        throw new UnsupportedOperationException("Nao implementado");
+        valorTotal = itens.stream().mapToDouble(ItemCobranca::valor).sum();
     }
 }

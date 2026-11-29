@@ -10,7 +10,9 @@ import br.pucminas.matriculas.repository.TurmaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class CurriculoService {
@@ -18,12 +20,14 @@ public class CurriculoService {
     private final CurriculoRepository curriculoRepository;
     private final TurmaRepository turmaRepository;
     private final MatriculaRepository matriculaRepository;
+    private final CobrancaService cobrancaService;
 
     public CurriculoService(CurriculoRepository curriculoRepository, TurmaRepository turmaRepository,
-                            MatriculaRepository matriculaRepository) {
+                            MatriculaRepository matriculaRepository, CobrancaService cobrancaService) {
         this.curriculoRepository = curriculoRepository;
         this.turmaRepository = turmaRepository;
         this.matriculaRepository = matriculaRepository;
+        this.cobrancaService = cobrancaService;
     }
 
     public List<Curriculo> listar() {
@@ -62,6 +66,7 @@ public class CurriculoService {
     public Curriculo encerrarMatriculas(String id) {
         Curriculo curriculo = buscar(id);
         curriculo.encerrarMatriculas();
+        Set<String> alunosAfetados = new HashSet<>();
 
         for (Turma turma : turmaRepository.findByCurriculoId(id)) {
             turma.fecharPeriodo();
@@ -71,8 +76,13 @@ public class CurriculoService {
                 List<Matricula> matriculas = matriculaRepository.findByTurmaIdAndStatus(turma.getId(), StatusMatricula.ATIVA);
                 matriculas.forEach(Matricula::cancelar);
                 matriculaRepository.saveAll(matriculas);
+                matriculas.forEach(m -> alunosAfetados.add(m.getAlunoId()));
             }
         }
-        return curriculoRepository.save(curriculo);
+        curriculoRepository.save(curriculo);
+
+        // disciplina cancelada nao pode ser cobrada
+        alunosAfetados.forEach(alunoId -> cobrancaService.notificar(alunoId, curriculo));
+        return curriculo;
     }
 }

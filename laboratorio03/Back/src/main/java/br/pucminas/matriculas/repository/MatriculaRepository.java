@@ -18,5 +18,7 @@ public interface MatriculaRepository extends MongoRepository<Matricula, String> 
 
     boolean existsByAlunoIdAndTurmaIdAndStatus(String alunoId, String turmaId, StatusMatricula status);
 
+    List<Matricula> findByAlunoIdAndCurriculoIdAndStatus(String alunoId, String curriculoId, StatusMatricula status);
+
     boolean existsByAlunoId(String alunoId);
 }
