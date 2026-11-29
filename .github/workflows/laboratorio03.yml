@@ -1,0 +1,42 @@
+# Roda os testes do laboratorio03 a cada push/pull request (aba "Actions" do GitHub)
+name: CI laboratorio03
+
+on:
+  push:
+    paths:
+      - "laboratorio03/**"
+      - ".github/workflows/laboratorio03.yml"
+  pull_request:
+    paths:
+      - "laboratorio03/**"
+
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laboratorio03/Back
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - run: chmod +x mvnw && ./mvnw -B test
+
+  front:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laboratorio03/Front
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: laboratorio03/Front/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

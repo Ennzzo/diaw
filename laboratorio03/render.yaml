@@ -1,0 +1,20 @@
+# Blueprint do Render: New > Blueprint > escolha o repositorio diaw
+# e informe o caminho laboratorio03/render.yaml em "Blueprint Path".
+services:
+  - type: web
+    name: sistema-matriculas-api
+    runtime: docker
+    rootDir: laboratorio03/Back
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/status
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: matriculas
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,https://*.vercel.app

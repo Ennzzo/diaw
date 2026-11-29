@@ -1,0 +1,86 @@
+### Exemplos de requisicoes (extensao REST Client do VS Code ou HTTP Client do IntelliJ)
+@api = http://localhost:8080/api
+
+### Status da API e do MongoDB
+GET {{api}}/status
+
+### Login da secretaria
+# @name loginSecretaria
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "login": "secretaria", "senha": "1234" }
+
+###
+@tokenSecretaria = {{loginSecretaria.response.body.token}}
+
+### Cursos
+GET {{api}}/cursos
+Authorization: Bearer {{tokenSecretaria}}
+
+### Novo curso
+POST {{api}}/cursos
+Authorization: Bearer {{tokenSecretaria}}
+Content-Type: application/json
+
+{ "nome": "Sistemas de Informação", "creditos": 200 }
+
+### Curriculos
+GET {{api}}/curriculos
+Authorization: Bearer {{tokenSecretaria}}
+
+### Gerar curriculo de um semestre
+POST {{api}}/curriculos
+Authorization: Bearer {{tokenSecretaria}}
+Content-Type: application/json
+
+{ "semestre": "2027/2" }
+
+### Curriculo com matriculas abertas
+# @name aberto
+GET {{api}}/curriculos/aberto
+Authorization: Bearer {{tokenSecretaria}}
+
+### Turmas do curriculo aberto
+GET {{api}}/curriculos/{{aberto.response.body.id}}/turmas
+Authorization: Bearer {{tokenSecretaria}}
+
+### Encerrar o periodo (disciplinas com menos de 3 alunos sao canceladas)
+PATCH {{api}}/curriculos/{{aberto.response.body.id}}/encerrar
+Authorization: Bearer {{tokenSecretaria}}
+
+### Login do aluno
+# @name loginAluno
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "login": "aluno1", "senha": "1234" }
+
+###
+@tokenAluno = {{loginAluno.response.body.token}}
+
+### Matriculas do aluno
+GET {{api}}/matriculas
+Authorization: Bearer {{tokenAluno}}
+
+### Matricular (troque o turmaId por um da lista de turmas)
+POST {{api}}/matriculas
+Authorization: Bearer {{tokenAluno}}
+Content-Type: application/json
+
+{ "turmaId": "COLE_O_ID_DA_TURMA", "tipo": "OBRIGATORIA" }
+
+### Cobrancas do aluno
+GET {{api}}/cobrancas/minhas
+Authorization: Bearer {{tokenAluno}}
+
+### Login do professor
+# @name loginProfessor
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "login": "ana.lima", "senha": "1234" }
+
+### Turmas do professor
+GET {{api}}/turmas/minhas
+Authorization: Bearer {{loginProfessor.response.body.token}}
