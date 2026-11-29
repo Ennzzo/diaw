@@ -1,0 +1,44 @@
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 18, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 16px;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--superficie);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  padding: 20px 22px 22px;
+}
+
+.modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-topo h2 {
+  font-size: 1.35rem;
+}
+
+.modal-topo button {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  display: flex;
+}
+
+@media (max-width: 600px) {
+  .modal-fundo {
+    padding-top: 24px;
+  }
+}

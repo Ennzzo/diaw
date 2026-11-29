@@ -1,16 +1,11 @@
+import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import menuPorPerfil from '../components/menuPorPerfil'
 
+// cada perfil comeca na primeira tela do seu menu
 function Inicio() {
-  const { usuario, logout } = useAuth()
-
-  return (
-    <main style={{ padding: 32 }}>
-      <h1>Olá, {usuario.nome}</h1>
-      <button className="botao" onClick={logout}>
-        Sair
-      </button>
-    </main>
-  )
+  const { usuario } = useAuth()
+  return <Navigate to={menuPorPerfil[usuario.perfil][0].para} replace />
 }
 
 export default Inicio
