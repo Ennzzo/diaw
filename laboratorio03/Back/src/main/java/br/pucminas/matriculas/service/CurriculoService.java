@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 @Service
@@ -39,9 +40,8 @@ public class CurriculoService {
                 .orElseThrow(() -> new NaoEncontradoException("Currículo não encontrado"));
     }
 
-    public Curriculo buscarAberto() {
-        return curriculoRepository.findFirstByStatus(StatusCurriculo.MATRICULAS_ABERTAS)
-                .orElseThrow(() -> new NaoEncontradoException("Nenhum período de matrículas aberto"));
+    public Optional<Curriculo> buscarAberto() {
+        return curriculoRepository.findFirstByStatus(StatusCurriculo.MATRICULAS_ABERTAS);
     }
 
     public Curriculo gerar(CurriculoRequest dados) {

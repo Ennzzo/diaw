@@ -8,6 +8,7 @@ import br.pucminas.matriculas.service.CurriculoService;
 import br.pucminas.matriculas.service.TurmaService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,9 +31,12 @@ public class CurriculoController {
         return curriculoService.listar();
     }
 
+    // 204 quando nao ha periodo de matriculas aberto
     @GetMapping("/aberto")
-    public Curriculo aberto() {
-        return curriculoService.buscarAberto();
+    public ResponseEntity<Curriculo> aberto() {
+        return curriculoService.buscarAberto()
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.noContent().build());
     }
 
     @PostMapping

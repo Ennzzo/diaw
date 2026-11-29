@@ -24,18 +24,12 @@ function Matricula() {
 
   async function carregar() {
     await carregarMatriculas()
-    try {
-      const { data } = await api.get('/curriculos/aberto')
+    // sem periodo aberto a API responde 204, sem corpo
+    const { data } = await api.get('/curriculos/aberto')
+    if (data) {
       setCurriculo(data)
       const resp = await api.get(`/curriculos/${data.id}/turmas`)
       setTurmas(resp.data.filter((t) => t.cursoId === usuario.cursoId))
-    } catch (error) {
-      // 404 aqui so quer dizer que nao ha periodo aberto
-      if (error.response && error.response.status === 404) {
-        setCurriculo(null)
-      } else {
-        throw error
-      }
     }
   }
 
