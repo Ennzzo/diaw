@@ -9,6 +9,7 @@ import Cursos from './pages/Cursos'
 import Disciplinas from './pages/Disciplinas'
 import Professores from './pages/Professores'
 import Alunos from './pages/Alunos'
+import Matricula from './pages/Matricula'
 
 function App() {
   return (
@@ -62,6 +63,14 @@ function App() {
               element={
                 <RotaPrivada perfil="SECRETARIA">
                   <Alunos />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/matricula"
+              element={
+                <RotaPrivada perfil="ALUNO">
+                  <Matricula />
                 </RotaPrivada>
               }
             />

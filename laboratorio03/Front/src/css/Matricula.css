@@ -1,0 +1,99 @@
+.matricula-erro {
+  margin-bottom: 16px;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  margin-bottom: 28px;
+}
+
+.resumo-item {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resumo-item + .resumo-item {
+  border-left: 1px solid var(--borda);
+}
+
+.resumo-item strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.resumo-item strong small {
+  font-size: 1rem;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.resumo-casas {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.resumo-casas span {
+  width: 28px;
+  height: 6px;
+  border: 1px solid var(--borda-forte);
+}
+
+.resumo-casas span.cheia {
+  background: var(--primaria);
+  border-color: var(--primaria);
+}
+
+.secao-titulo {
+  font-size: 1.2rem;
+  margin: 28px 0 12px;
+}
+
+.linha-minha td {
+  background: var(--primaria-suave);
+}
+
+.ja-matriculado {
+  color: var(--primaria);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.botoes-matricula {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.botoes-matricula .botao {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+.acoes button.perigo span {
+  font-size: 0.85rem;
+  margin-left: 2px;
+}
+
+@media (max-width: 700px) {
+  .resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resumo-item:last-child {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--borda);
+  }
+
+  .botoes-matricula {
+    flex-direction: column;
+  }
+}

@@ -55,7 +55,7 @@
   text-align: right;
 }
 
-.acoes button {
+.acoes button:not(.botao) {
   background: none;
   border: 1px solid transparent;
   border-radius: var(--raio);
@@ -65,7 +65,7 @@
   vertical-align: middle;
 }
 
-.acoes button:hover {
+.acoes button:not(.botao):hover {
   color: var(--texto);
   border-color: var(--borda);
 }
