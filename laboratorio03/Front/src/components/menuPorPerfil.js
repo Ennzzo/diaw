@@ -1,4 +1,4 @@
-import { BookOpen, CalendarRange, ClipboardList, Library, Presentation, Users } from 'lucide-react'
+import { BookOpen, CalendarRange, ClipboardList, Library, Presentation, Receipt, Users } from 'lucide-react'
 
 const menuPorPerfil = {
   SECRETARIA: [
@@ -7,9 +7,13 @@ const menuPorPerfil = {
     { para: '/disciplinas', texto: 'Disciplinas', icone: BookOpen },
     { para: '/professores', texto: 'Professores', icone: Presentation },
     { para: '/alunos', texto: 'Alunos', icone: Users },
+    { para: '/cobrancas', texto: 'Cobranças', icone: Receipt },
   ],
-  ALUNO: [{ para: '/matricula', texto: 'Matrícula', icone: ClipboardList }],
-  PROFESSOR: [],
+  ALUNO: [
+    { para: '/matricula', texto: 'Matrícula', icone: ClipboardList },
+    { para: '/minhas-cobrancas', texto: 'Cobranças', icone: Receipt },
+  ],
+  PROFESSOR: [{ para: '/turmas', texto: 'Minhas turmas', icone: Presentation }],
 }
 
 export default menuPorPerfil

@@ -1,0 +1,56 @@
+.cobrancas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.cobranca {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.cobranca header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.cobranca h2 {
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.cobranca-total {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.cobranca-total strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primaria);
+}
+
+.cobranca footer {
+  border-top: 1px solid var(--borda);
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+.cobrancas-vazio {
+  color: var(--texto-suave);
+}
+
+.tabela tfoot td {
+  border-top: 1px solid var(--borda-forte);
+  border-bottom: none;
+  font-weight: 700;
+  background: var(--superficie-2);
+}

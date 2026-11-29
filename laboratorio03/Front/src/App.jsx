@@ -10,6 +10,8 @@ import Disciplinas from './pages/Disciplinas'
 import Professores from './pages/Professores'
 import Alunos from './pages/Alunos'
 import Matricula from './pages/Matricula'
+import Cobrancas from './pages/Cobrancas'
+import MinhasTurmas from './pages/MinhasTurmas'
 
 function App() {
   return (
@@ -71,6 +73,30 @@ function App() {
               element={
                 <RotaPrivada perfil="ALUNO">
                   <Matricula />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/cobrancas"
+              element={
+                <RotaPrivada perfil="SECRETARIA">
+                  <Cobrancas />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/minhas-cobrancas"
+              element={
+                <RotaPrivada perfil="ALUNO">
+                  <Cobrancas />
+                </RotaPrivada>
+              }
+            />
+            <Route
+              path="/turmas"
+              element={
+                <RotaPrivada perfil="PROFESSOR">
+                  <MinhasTurmas />
                 </RotaPrivada>
               }
             />
