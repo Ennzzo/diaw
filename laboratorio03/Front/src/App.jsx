@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import RotaPrivada from './components/RotaPrivada'
 import Layout from './components/Layout'
@@ -12,6 +12,7 @@ import Alunos from './pages/Alunos'
 import Matricula from './pages/Matricula'
 import Cobrancas from './pages/Cobrancas'
 import MinhasTurmas from './pages/MinhasTurmas'
+import NaoEncontrada from './pages/NaoEncontrada'
 
 function App() {
   return (
@@ -102,7 +103,7 @@ function App() {
             />
           </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

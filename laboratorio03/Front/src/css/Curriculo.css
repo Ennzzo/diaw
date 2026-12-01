@@ -13,10 +13,9 @@
   padding: 8px 16px;
   margin-bottom: -1px;
   color: var(--texto-suave);
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: 0.92rem;
 }
 
 .semestres button.ativo {

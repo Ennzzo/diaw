@@ -1,6 +1,6 @@
 .menu {
-  background: var(--superficie);
-  border-right: 1px solid var(--borda);
+  background: var(--tinta);
+  color: var(--sobre-tinta);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -11,107 +11,149 @@
 .menu-marca {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 20px 20px 18px;
-  color: var(--primaria);
-  font-family: var(--fonte-titulo);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  gap: 12px;
+  padding: 22px 20px 20px;
+  color: var(--sobre-tinta);
 }
 
-.menu-usuario {
-  margin: 0 12px 12px;
-  padding: 10px 10px 12px;
-  border-bottom: 1px solid var(--borda);
+.menu-marca div {
   display: flex;
   flex-direction: column;
+  line-height: 1.15;
+}
+
+.menu-marca strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.menu-marca span {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--sobre-tinta-suave);
+  margin-top: 3px;
+}
+
+/* cartao do usuario, como uma carteirinha */
+.menu-usuario {
+  margin: 0 14px 18px;
+  padding: 12px 14px;
+  border: 1px solid rgba(233, 220, 192, 0.18);
+  border-left: 3px solid var(--acento);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-usuario-perfil {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sobre-tinta-suave);
 }
 
 .menu-usuario strong {
   font-weight: 600;
+  color: #fbf8f1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.menu-usuario span {
-  font-size: 0.82rem;
-  color: var(--texto-suave);
+.menu-usuario-matricula {
+  font-size: 0.78rem;
+  color: var(--sobre-tinta);
 }
 
 .menu-links {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 0 12px;
+  padding: 0 14px;
   flex: 1;
 }
 
 .menu-links a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: 11px;
+  padding: 9px 12px;
   border-radius: var(--raio);
-  border-left: 2px solid transparent;
-  color: var(--texto-suave);
+  color: var(--sobre-tinta-suave);
   text-decoration: none;
   font-weight: 500;
+  transition: background 0.15s, color 0.15s;
 }
 
 .menu-links a:hover {
-  color: var(--texto);
-  background: var(--superficie-2);
+  color: #fbf8f1;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .menu-links a.active {
-  color: var(--primaria);
-  background: var(--primaria-suave);
-  border-left-color: var(--primaria);
-  border-radius: 0 var(--raio) var(--raio) 0;
+  color: var(--tinta);
+  background: var(--sobre-tinta);
+}
+
+.menu-links a:focus-visible,
+.menu-rodape button:focus-visible {
+  outline: 2px solid var(--sobre-tinta);
+  outline-offset: 1px;
 }
 
 .menu-rodape {
-  padding: 12px;
-  border-top: 1px solid var(--borda);
+  padding: 14px;
+  border-top: 1px solid rgba(233, 220, 192, 0.12);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
+.menu-rodape .status-integracao {
+  padding: 4px 12px 10px;
+}
+
 .menu-rodape button {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   background: none;
   border: 1px solid transparent;
   border-radius: var(--raio);
-  color: var(--texto-suave);
-  padding: 7px 10px;
+  color: var(--sobre-tinta-suave);
+  padding: 7px 12px;
 }
 
 .menu-rodape button:hover {
-  color: var(--texto);
-  border-color: var(--borda);
+  color: #fbf8f1;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 @media (max-width: 860px) {
   .menu {
     position: static;
     height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--borda);
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
   }
 
   .menu-marca {
-    padding: 14px 16px;
+    padding: 12px 16px;
   }
 
-  .menu-usuario {
+  .menu-marca .selo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .menu-usuario,
+  .menu-rodape .status-integracao {
     display: none;
   }
 
@@ -131,21 +173,12 @@
     grid-column: 1 / -1;
     flex-direction: row;
     overflow-x: auto;
-    padding: 0 12px;
-    border-top: 1px solid var(--borda);
+    padding: 0 10px 10px;
+    gap: 4px;
   }
 
-  .menu-links a,
-  .menu-links a.active {
-    border-left: none;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    padding: 11px 10px;
+  .menu-links a {
+    padding: 8px 12px;
     white-space: nowrap;
-  }
-
-  .menu-links a.active {
-    border-bottom-color: var(--primaria);
-    background: none;
   }
 }

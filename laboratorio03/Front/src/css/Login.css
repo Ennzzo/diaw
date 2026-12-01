@@ -1,111 +1,228 @@
 .login {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(320px, 5fr) 6fr;
+  grid-template-columns: minmax(340px, 6fr) 5fr;
 }
 
 .login-lado {
-  background: var(--primaria);
-  color: var(--sobre-primaria);
-  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+  background: var(--tinta);
+  color: var(--sobre-tinta);
+  padding: 44px 56px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 40px;
+  gap: 48px;
+}
+
+/* pauta de caderno bem discreta ao fundo */
+.login-lado::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(233, 220, 192, 0.05) 31px 32px
+  );
+  pointer-events: none;
+}
+
+.login-lado > * {
+  position: relative;
 }
 
 .login-marca {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+}
+
+.login-marca div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.login-marca strong {
   font-family: var(--fonte-titulo);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+}
+
+.login-marca span {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sobre-tinta-suave);
+}
+
+.login-semestre {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--tinta);
+  background: var(--sobre-tinta);
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-bottom: 22px;
 }
 
 .login-lado h1 {
-  font-size: 2.6rem;
-  line-height: 1.1;
-  max-width: 14ch;
-  margin-bottom: 16px;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 13ch;
+  color: #fbf8f1;
 }
 
-.login-lado p {
-  max-width: 40ch;
-  opacity: 0.85;
+.login-lado h1 em {
+  font-style: italic;
+  color: #e7a387;
+}
+
+.login-etapas {
+  list-style: none;
+  margin-top: 36px;
+  max-width: 440px;
+  border-top: 1px solid rgba(233, 220, 192, 0.18);
+}
+
+.login-etapas li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(233, 220, 192, 0.18);
+  color: var(--sobre-tinta);
+}
+
+.login-etapas li span {
+  font-size: 0.78rem;
+  color: #e7a387;
 }
 
 .login-lado small {
-  opacity: 0.7;
-  letter-spacing: 0.04em;
+  color: var(--sobre-tinta-suave);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 
 .login-form {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 24px;
+  padding: 40px 28px;
 }
 
 .login-form form {
   width: 100%;
-  max-width: 360px;
+  max-width: 370px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+.login-ficha {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
 .login-form h2 {
-  font-size: 1.8rem;
+  font-size: 2.1rem;
+  font-weight: 500;
+  margin-top: -8px;
 }
 
 .login-sub {
   color: var(--texto-suave);
-  margin-top: -10px;
+  margin-top: -8px;
+  margin-bottom: 6px;
 }
 
 .login-form label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+.login-form .botao {
+  padding: 11px 16px;
 }
 
 .login-teste {
-  border-top: 1px solid var(--borda);
-  padding-top: 14px;
-  font-size: 0.85rem;
-  color: var(--texto-suave);
+  border-top: 3px double var(--borda-forte);
+  padding-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
+  font-size: 0.82rem;
 }
 
 .login-teste strong {
-  color: var(--texto);
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--texto-suave);
 }
 
-@media (max-width: 800px) {
+.login-teste-lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.login-teste-lista button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 10px;
+  background: var(--superficie);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio);
+  color: var(--texto);
+  text-align: left;
+}
+
+.login-teste-lista button:hover {
+  border-style: solid;
+  border-color: var(--primaria);
+}
+
+.login-teste-lista span {
+  font-size: 0.8rem;
+}
+
+.login-teste-lista small {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 860px) {
   .login {
     grid-template-columns: 1fr;
   }
 
   .login-lado {
-    padding: 24px;
-    gap: 20px;
+    padding: 22px 24px 26px;
+    gap: 22px;
   }
 
   .login-lado h1 {
-    font-size: 1.7rem;
+    font-size: 2rem;
     max-width: none;
   }
 
-  .login-lado p,
+  .login-semestre {
+    margin-bottom: 12px;
+  }
+
+  .login-etapas,
   .login-lado small {
     display: none;
   }

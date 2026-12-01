@@ -1,0 +1,44 @@
+.status-integracao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.status-integracao-claro {
+  color: var(--sobre-tinta-suave);
+}
+
+.status-integracao-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--aviso);
+}
+
+.status-integracao-online .status-integracao-ponto {
+  background: #4fa77a;
+  box-shadow: 0 0 0 3px rgba(79, 167, 122, 0.18);
+}
+
+.status-integracao-parcial .status-integracao-ponto {
+  background: var(--acento);
+}
+
+.status-integracao-aguardando .status-integracao-ponto {
+  animation: pulsar 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-integracao-aguardando .status-integracao-ponto {
+    animation: none;
+  }
+}

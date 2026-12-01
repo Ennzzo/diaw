@@ -21,11 +21,20 @@
 .tabela th {
   background: var(--superficie-2);
   color: var(--texto-suave);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--borda-forte);
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.tabela tbody tr {
+  transition: background 0.12s;
+}
+
+.tabela tbody tr:hover {
+  background: var(--superficie-2);
 }
 
 .tabela tr:last-child td {
@@ -44,9 +53,10 @@
 }
 
 .tabela .codigo {
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--acento);
   white-space: nowrap;
 }
 

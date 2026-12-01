@@ -1,8 +1,10 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { GraduationCap, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import menuPorPerfil from './menuPorPerfil'
 import BotaoTema from './BotaoTema'
+import Selo from './Selo'
+import StatusIntegracao from './StatusIntegracao'
 import '../css/Menu.css'
 
 const nomesPerfil = {
@@ -23,16 +25,17 @@ function Menu() {
   return (
     <aside className="menu">
       <div className="menu-marca">
-        <GraduationCap size={24} strokeWidth={1.6} />
-        <span>Matrículas</span>
+        <Selo tamanho={38} />
+        <div>
+          <strong>Matrículas</strong>
+          <span>Secretaria Acadêmica</span>
+        </div>
       </div>
 
       <div className="menu-usuario">
+        <span className="menu-usuario-perfil">{nomesPerfil[usuario.perfil]}</span>
         <strong>{usuario.nome}</strong>
-        <span>
-          {nomesPerfil[usuario.perfil]}
-          {usuario.matricula && ` · ${usuario.matricula}`}
-        </span>
+        {usuario.matricula && <span className="menu-usuario-matricula mono">Nº {usuario.matricula}</span>}
       </div>
 
       <nav className="menu-links">
@@ -45,6 +48,7 @@ function Menu() {
       </nav>
 
       <div className="menu-rodape">
+        <StatusIntegracao claro />
         <BotaoTema />
         <button onClick={sair}>
           <LogOut size={18} strokeWidth={1.8} />

@@ -46,9 +46,10 @@
 }
 
 .turma-codigo {
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--acento);
 }
 
 .turma-nome {

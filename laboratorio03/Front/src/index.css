@@ -1,26 +1,32 @@
 :root {
-  --fundo: #f4f2ed;
-  --superficie: #ffffff;
-  --superficie-2: #f9f8f5;
-  --texto: #1d2321;
-  --texto-suave: #5f6763;
-  --borda: #dcd8cf;
-  --borda-forte: #bdb7ab;
-  --primaria: #1f5c4a;
-  --primaria-hover: #174a3b;
-  --primaria-suave: #e2ede8;
-  --sobre-primaria: #ffffff;
-  --acento: #a8741c;
-  --perigo: #ad3434;
-  --perigo-suave: #f6e3e1;
-  --sucesso: #2b704a;
-  --sucesso-suave: #e1efe5;
-  --aviso: #8a5f0f;
-  --aviso-suave: #f5ebd5;
-  --raio: 4px;
+  /* papel e tinta: a identidade de uma secretaria acadêmica */
+  --fundo: #f3efe6;
+  --superficie: #fffdf8;
+  --superficie-2: #f8f4ea;
+  --texto: #1a2133;
+  --texto-suave: #5c6273;
+  --borda: #ddd5c4;
+  --borda-forte: #bfb5a0;
+  --primaria: #1b2a47;
+  --primaria-hover: #13203a;
+  --primaria-suave: #e4e8f0;
+  --sobre-primaria: #fbf8f1;
+  --acento: #a2462e;
+  --acento-suave: #f4e1d8;
+  --perigo: #a2352b;
+  --perigo-suave: #f6e2de;
+  --sucesso: #2f6b4f;
+  --sucesso-suave: #e0ede4;
+  --aviso: #8a5d12;
+  --aviso-suave: #f5ead2;
+  --tinta: #1b2a47;
+  --sobre-tinta: #e9dcc0;
+  --sobre-tinta-suave: #a9b0c2;
+  --raio: 3px;
 
-  --fonte: 'Barlow', system-ui, sans-serif;
-  --fonte-titulo: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --fonte: 'IBM Plex Sans', system-ui, sans-serif;
+  --fonte-titulo: 'Fraunces', Georgia, serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   font-family: var(--fonte);
   color: var(--texto);
@@ -29,24 +35,28 @@
 }
 
 [data-tema='escuro'] {
-  --fundo: #121614;
-  --superficie: #1a1f1d;
-  --superficie-2: #202624;
-  --texto: #e6e3db;
-  --texto-suave: #9aa39e;
-  --borda: #2d3431;
-  --borda-forte: #434c48;
-  --primaria: #6cbfa4;
-  --primaria-hover: #85cdb5;
-  --primaria-suave: #1d3029;
-  --sobre-primaria: #0e1412;
-  --acento: #d8a54a;
-  --perigo: #e57b72;
-  --perigo-suave: #3a1f1d;
-  --sucesso: #79c795;
-  --sucesso-suave: #1c3024;
+  --fundo: #11151f;
+  --superficie: #181d29;
+  --superficie-2: #1d2331;
+  --texto: #e8e2d4;
+  --texto-suave: #9ba1b0;
+  --borda: #2a3142;
+  --borda-forte: #3d4559;
+  --primaria: #c9b98f;
+  --primaria-hover: #ddcfa8;
+  --primaria-suave: #2a2c2a;
+  --sobre-primaria: #141824;
+  --acento: #e08a6c;
+  --acento-suave: #3a231c;
+  --perigo: #e58276;
+  --perigo-suave: #3a1f1c;
+  --sucesso: #82c3a0;
+  --sucesso-suave: #1b2f25;
   --aviso: #e0b55e;
   --aviso-suave: #352a16;
+  --tinta: #0c1018;
+  --sobre-tinta: #e9dcc0;
+  --sobre-tinta-suave: #8d94a6;
 
   color-scheme: dark;
 }
@@ -69,7 +79,20 @@ h2,
 h3 {
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  letter-spacing: 0.01em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* codigos de disciplina, matriculas e valores */
+.mono {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--acento-suave);
+  color: var(--texto);
 }
 
 button {
@@ -110,6 +133,10 @@ button:focus-visible {
 
 .botao:hover {
   background: var(--primaria-hover);
+}
+
+.botao:active {
+  transform: translateY(1px);
 }
 
 .botao:disabled {
