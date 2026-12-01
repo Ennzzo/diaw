@@ -1,33 +1,33 @@
-# Back-end - Sistema de Matrículas (Spring Boot + MongoDB Atlas) ☕
+# Back-end - Sistema de Matrículas (Spring Boot + MongoDB Atlas) 
 
-## 📖 Descrição
+## Descrição
 
 API REST do sistema de matrículas, feita com **Java 25**, **Spring Boot 4.0.9** e **Maven**, seguindo a arquitetura **MVC**. Os dados ficam no **MongoDB Atlas** e o acesso é protegido com **Spring Security + JWT**.
 
-## 📦 Pacotes e responsabilidades
+## Pacotes e responsabilidades
 
-### ⚙️ config
+### config
 `SecurityConfig` (rotas liberadas e `@EnableMethodSecurity`), `CorsConfig` + `CorsProperties` (quem pode chamar a API) e `DadosIniciais` (popula o banco vazio com usuários, cursos, disciplinas e o currículo 2027/1).
 
-### 🔐 security
+### security
 `JwtService` gera e valida o token. `JwtFilter` lê o cabeçalho `Authorization: Bearer ...`. `UsuarioDetailsService` carrega o usuário e o perfil (`SECRETARIA`, `PROFESSOR` ou `ALUNO`).
 
-### 🎮 controller
+### controller
 `AuthController`, `CursoController`, `DisciplinaController`, `ProfessorController`, `AlunoController`, `CurriculoController`, `TurmaController`, `MatriculaController`, `CobrancaController` e `StatusController`.
 
-### 🧠 service
+### service
 Regras que envolvem vários documentos: limite de 4 obrigatórias e 2 optativas, matrícula só no curso do aluno e no período aberto, encerramento do período, notificação da cobrança e login único entre as três coleções de usuários.
 
-### 🧩 model
+### model
 `Usuario` (abstrata) com `Secretaria`, `Professor` e `Aluno`; `Curso`, `Disciplina`, `Curriculo`, `Turma`, `Matricula` e `Cobranca`. As regras de um objeto só ficam nele (ex.: `Turma.adicionarInscrito()` encerra as matrículas aos 60 alunos).
 
-### 🗄️ repository
+### repository
 Interfaces do Spring Data MongoDB.
 
-### 📨 dto
+### dto
 Objetos de entrada (`Request`) e saída (`Response`) da API.
 
-### 🚨 exception
+### exception
 `GlobalExceptionHandler` transforma qualquer erro em um JSON padrão (`ErroResposta`):
 
 ```json
@@ -40,7 +40,7 @@ Objetos de entrada (`Request`) e saída (`Response`) da API.
 }
 ```
 
-## 🍃 Configurando o MongoDB Atlas
+## Configurando o MongoDB Atlas
 
 1. Crie uma conta em [mongodb.com/atlas](https://www.mongodb.com/atlas) e um cluster **M0 (gratuito)**.
 2. Em **Database Access**, crie um usuário com senha (perfil *Read and write to any database*).
@@ -61,7 +61,7 @@ Para desenvolver sem o Atlas, deixe o `MONGODB_URI` de fora e suba um MongoDB lo
 docker run -d --name matriculas-mongo -p 27018:27017 mongo:8
 ```
 
-## 🚀 Como rodar
+## Como rodar
 
 ```bash
 ./mvnw spring-boot:run        # macOS / Linux
@@ -77,7 +77,7 @@ curl http://localhost:8080/api/status
 
 Exemplos de todas as rotas estão em [`requests.http`](requests.http).
 
-## 🧪 Testes
+## Testes
 
 ```bash
 ./mvnw test
@@ -85,14 +85,14 @@ Exemplos de todas as rotas estão em [`requests.http`](requests.http).
 
 Testes de model, service (Mockito) e controller (MockMvc em modo standalone, sem subir o Spring nem o banco).
 
-## 🐳 Docker
+## Docker
 
 ```bash
 docker build -t matriculas-api .
 docker run -p 8080:8080 --env-file .env matriculas-api
 ```
 
-## ☁️ Deploy no Render
+## Deploy no Render
 
 1. No [Render](https://render.com), clique em **New > Blueprint**, escolha o repositório `diaw` e informe `laboratorio03/render.yaml` em **Blueprint Path**.
 2. Preencha a variável `MONGODB_URI` com a string do Atlas. O `JWT_SECRET` é gerado pelo Render.

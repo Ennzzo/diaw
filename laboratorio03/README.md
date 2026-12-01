@@ -1,4 +1,4 @@
-# 🎓 Sistema de Matrículas
+# Sistema de Matrículas
 
 > [!NOTE]
 > Sistema web de matrículas de uma universidade: a secretaria monta o currículo de cada semestre, os alunos se matriculam nas disciplinas e os professores consultam quem está inscrito nas suas turmas.
@@ -20,7 +20,7 @@
 
 ---
 
-## 🚧 Status do Projeto
+## Status do Projeto
 
 ![Java](https://img.shields.io/badge/Java-25-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.9-6DB33F?logo=springboot&logoColor=white)
@@ -31,34 +31,34 @@
 
 ---
 
-## 📚 Índice
-- [Links Úteis](#-links-úteis)
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [Histórias de Usuário](#-histórias-de-usuário)
-- [Funcionalidades Principais](#-funcionalidades-principais)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Arquitetura](#-arquitetura)
-- [Instalação e Execução](#-instalação-e-execução)
-- [Onde ficam os dados](#-onde-ficam-os-dados)
-- [Estrutura de Pastas](#-estrutura-de-pastas)
-- [Demonstração](#-demonstração)
-- [Testes](#-testes)
-- [Documentações utilizadas](#-documentações-utilizadas)
-- [Autores](#-autores)
-- [Licença](#-licença)
+## Índice
+- [Links Úteis](#links-úteis)
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Histórias de Usuário](#histórias-de-usuário)
+- [Funcionalidades Principais](#funcionalidades-principais)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Arquitetura](#arquitetura)
+- [Instalação e Execução](#instalação-e-execução)
+- [Onde ficam os dados](#onde-ficam-os-dados)
+- [Estrutura de Pastas](#estrutura-de-pastas)
+- [Demonstração](#demonstração)
+- [Testes](#testes)
+- [Documentações utilizadas](#documentações-utilizadas)
+- [Autores](#autores)
+- [Licença](#licença)
 
 ---
 
-## 🔗 Links Úteis
+## Links Úteis
 
-- 🌐 **Front-end (Vercel):** https://sistema-matriculas-one.vercel.app
-- ⚙️ **API (Render):** https://sistema-matriculas-api-gcbh.onrender.com (`/api/status` mostra se a API e o MongoDB estão no ar)
-- 📘 [README do Back-end](Back/README.md) · [README do Front-end](Front/README.md)
-- 📐 [Diagramas UML](docs/)
+- **Front-end (Vercel):** https://sistema-matriculas-one.vercel.app
+- **API (Render):** https://sistema-matriculas-api-gcbh.onrender.com (`/api/status` mostra se a API e o MongoDB estão no ar)
+- [README do Back-end](Back/README.md) · [README do Front-end](Front/README.md)
+- [Diagramas UML](docs/)
 
 ---
 
-## 📝 Sobre o Projeto
+## Sobre o Projeto
 
 Uma universidade quer informatizar o seu sistema de matrículas. As regras do enunciado e onde cada uma foi implementada:
 
@@ -76,7 +76,7 @@ Uma universidade quer informatizar o seu sistema de matrículas. As regras do en
 
 ---
 
-## 📋 Histórias de Usuário
+## Histórias de Usuário
 
 As histórias também estão em [docs/historias-usuario.md](docs/historias-usuario.md) e os casos de uso em [docs/casos-de-uso.md](docs/casos-de-uso.md).
 
@@ -95,16 +95,17 @@ As histórias também estão em [docs/historias-usuario.md](docs/historias-usuar
 
 ---
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
-- 🔐 **Login** com usuário e senha para secretaria, alunos e professores (JWT). Cada perfil tem o seu menu.
-- 🏫 **Cadastros da secretaria:** cursos, disciplinas (com busca e filtro por curso), professores e alunos.
-- 🗓️ **Currículo do semestre:** a secretaria gera o currículo, escolhe as disciplinas oferecidas e o professor de cada uma.
-- 🔓 **Período de matrículas:** abrir e encerrar. Ao encerrar, disciplinas com 3 ou mais alunos ficam **ativas** e as outras são **canceladas** (com aviso antes de encerrar).
-- 📝 **Matrícula do aluno:** contador de obrigatórias (x de 4) e optativas (x de 2), vagas restantes de cada disciplina e cancelamento de matrícula.
-- 💳 **Cobranças:** a cada matrícula ou cancelamento o sistema de cobranças recalcula o valor do semestre (R$ 95,00 por crédito, configurável em `app.cobranca.valor-credito`).
-- 👩‍🏫 **Professor:** lista das suas turmas por semestre e os alunos matriculados em cada uma.
-- 🌙 **Tema escuro** (salvo no navegador) e layout para **celular, tablet e desktop**.
+- **Login** com usuário e senha para secretaria, alunos e professores (JWT). Cada perfil tem o seu menu.
+- **Cadastros da secretaria:** cursos, disciplinas (com busca e filtro por curso), professores e alunos.
+- **Currículo do semestre:** a secretaria gera o currículo, escolhe as disciplinas oferecidas e o professor de cada uma.
+- **Período de matrículas:** abrir e encerrar. Ao encerrar, disciplinas com 3 ou mais alunos ficam **ativas** e as outras são **canceladas** (com aviso antes de encerrar).
+- **Matrícula do aluno:** contador de obrigatórias (x de 4) e optativas (x de 2), vagas restantes de cada disciplina e cancelamento de matrícula.
+- **Cobranças:** a cada matrícula ou cancelamento o sistema de cobranças recalcula o valor do semestre (R$ 95,00 por crédito, configurável em `app.cobranca.valor-credito`).
+- **Professor:** lista das suas turmas por semestre e os alunos matriculados em cada uma.
+- **Tema escuro** (salvo no navegador) e layout para **celular, tablet e desktop**.
+- **Indicador de conexão** com a API e o MongoDB Atlas no login e no menu (tenta de novo enquanto o Render acorda) e **página 404** própria.
 
 ### Ciclo do currículo e da disciplina
 
@@ -124,38 +125,38 @@ stateDiagram-v2
 
 ---
 
-## 🛠 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
-### 💻 Front-end
+### Front-end
 - React 19 + Vite
 - React Router
 - Axios
 - Lucide React (ícones)
-- Fonte Barlow (Google Fonts)
+- Fontes Fraunces, IBM Plex Sans e IBM Plex Mono (Google Fonts)
 - concurrently (sobe back e front juntos)
 - CSS puro com variáveis (tema claro e escuro)
 
-### 🖥️ Back-end
+### Back-end
 - Java 25
 - Spring Boot 4.0.9 (Web MVC, Data MongoDB, Security, Validation)
 - JJWT (token JWT)
 - Lombok
 - Apache Maven
 
-### ⚙️ Infraestrutura & DevOps
+### Infraestrutura & DevOps
 - MongoDB Atlas (banco de dados)
 - Docker (imagem do back-end e MongoDB local para desenvolvimento)
 - Render (deploy do back-end) e Vercel (deploy do front-end)
 - GitHub Actions (testes e build a cada push)
 
-### 🌍 APIs e serviços externos
+### APIs e serviços externos
 - **MongoDB Atlas:** onde os dados ficam guardados.
-- **Google Fonts:** carrega a fonte Barlow no front.
+- **Google Fonts:** carrega as fontes Fraunces, IBM Plex Sans e IBM Plex Mono no front.
 - Nenhuma outra API externa é usada. O "sistema de cobranças" do enunciado é simulado dentro do próprio back-end (`CobrancaService`).
 
 ---
 
-## 🏗 Arquitetura
+## Arquitetura
 
 O back-end segue a arquitetura **MVC**:
 
@@ -202,14 +203,14 @@ Exemplos prontos estão em [`Back/requests.http`](Back/requests.http).
 
 ---
 
-## 🔧 Instalação e Execução
+## Instalação e Execução
 
 ### Pré-requisitos
 - JDK 25
 - Node.js 20+
 - Um cluster no [MongoDB Atlas](https://www.mongodb.com/atlas) (o plano gratuito M0 serve) **ou** Docker para rodar um MongoDB local
 
-### 🔑 Variáveis de Ambiente
+### Variáveis de Ambiente
 
 #### 1 Back-end (Spring Boot)
 
@@ -234,9 +235,9 @@ O passo a passo do Atlas está no [README do Back](Back/README.md#-configurando-
 
 Localmente não precisa de nada: o front usa `http://localhost:8080`. Na Vercel, cadastre `VITE_API_URL` com a URL do back no Render (ver `Front/.env.example`).
 
-### ⚡ Como Executar a Aplicação
+### Como Executar a Aplicação
 
-#### Um terminal só (back + front) ⭐
+#### Um terminal só (back + front) 
 
 ```bash
 cd Front
@@ -258,7 +259,7 @@ npm install
 npm run dev
 ```
 
-### 🌐 Endereços
+### Endereços
 
 | O quê | Endereço |
 |---|---|
@@ -266,7 +267,7 @@ npm run dev
 | API | http://localhost:8080/api |
 | Status da API e do banco | http://localhost:8080/api/status |
 
-### 👤 Usuários de teste
+### Usuários de teste
 
 Na primeira vez que a API sobe com o banco vazio, ela cria dados de exemplo (`config/DadosIniciais.java`). A senha de todos é **1234**.
 
@@ -282,7 +283,7 @@ Também são criados 2 cursos, 10 disciplinas e o currículo **2027/1** com as m
 
 ---
 
-## 💾 Onde ficam os dados
+## Onde ficam os dados
 
 Os dados ficam no **MongoDB Atlas**, no banco `matriculas`, separados nestas coleções:
 
@@ -299,7 +300,7 @@ As ligações entre documentos são feitas por id (`cursoId`, `turmaId`...). No 
 
 ---
 
-## 📂 Estrutura de Pastas
+## Estrutura de Pastas
 
 ```
 laboratorio03/
@@ -337,7 +338,7 @@ laboratorio03/
 
 ---
 
-## 🎥 Demonstração
+## Demonstração
 
 **Login**
 
@@ -377,7 +378,7 @@ laboratorio03/
   <img src="docs/prints/celular-curriculo.png" alt="Currículo no celular" width="280"/>
 </p>
 
-### 💻 Exemplo com cURL
+### Exemplo com cURL
 
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
@@ -394,7 +395,7 @@ curl -X POST http://localhost:8080/api/auth/login \
 
 ---
 
-## 🧪 Testes
+## Testes
 
 20 testes automatizados no back-end:
 
@@ -411,7 +412,7 @@ O workflow [`.github/workflows/laboratorio03.yml`](../.github/workflows/laborato
 
 ---
 
-## 🔗 Documentações utilizadas
+## Documentações utilizadas
 
 - [Spring Boot](https://docs.spring.io/spring-boot/index.html)
 - [Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/)
@@ -428,23 +429,23 @@ O workflow [`.github/workflows/laboratorio03.yml`](../.github/workflows/laborato
 
 ---
 
-## 👥 Autores
+## Autores
 
 Trabalho individual.
 
-| 👤 Nome | :octocat: GitHub |
+| Nome | GitHub |
 |---------|-----------------|
 | Enzo Bambirra | <a href="https://github.com/Ennzzo">Ennzzo</a> |
 
 ---
 
-## 🙏 Agradecimentos
+## Agradecimentos
 
 * [**Engenharia de Software PUC Minas**](https://www.instagram.com/engsoftwarepucminas/) - Pelo apoio institucional e estrutura acadêmica.
 * [**Prof. Dr. João Paulo Aramuni**](https://github.com/joaopauloaramuni) - Pelo enunciado, materiais e template deste README.
 
 ---
 
-## 📄 Licença
+## Licença
 
 Este projeto é distribuído sob a **[Licença MIT](https://github.com/joaopauloaramuni/laboratorio-de-desenvolvimento-de-software/blob/main/LICENSE)**.
