@@ -51,8 +51,8 @@
 
 ## 🔗 Links Úteis
 
-- 🌐 **Front-end (Vercel):** _a definir após o deploy_
-- ⚙️ **API (Render):** _a definir após o deploy_ (`/api/status` mostra se a API e o MongoDB estão no ar)
+- 🌐 **Front-end (Vercel):** https://sistema-matriculas-one.vercel.app
+- ⚙️ **API (Render):** https://sistema-matriculas-api-gcbh.onrender.com (`/api/status` mostra se a API e o MongoDB estão no ar)
 - 📘 [README do Back-end](Back/README.md) · [README do Front-end](Front/README.md)
 - 📐 [Diagramas UML](docs/)
 
